@@ -1,6 +1,6 @@
-# GPT 6.3 Astra · Koenigsegg CCGT
+# GPT 6.3 Astra Preview · Koenigsegg CCGT
 
-[Volver al benchmark](../README.md) · [Ver el montaje de 20 segundos](https://github.com/sergiogare/ccgt/raw/refs/heads/main/GPT-6.3-Astra/entrega/Koenigsegg_CCGT.mp4) · [Escena editable](escena/CCGT.blend) · [Imagen 4K](entrega/CCGT_4K.png)
+[Volver al benchmark](../README.md) · [Ver el montaje de 20 segundos](https://github.com/sergiogare/ccgt/raw/refs/heads/main/GPT-6.3-Astra-Preview/entrega/Koenigsegg_CCGT.mp4) · [Escena editable](escena/CCGT.blend) · [Imagen 4K](entrega/CCGT_4K.png)
 
 ![Vista delantera a tres cuartos del CCGT](capturas/01-tres-cuartos.png)
 
