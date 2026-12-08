@@ -1,0 +1,109 @@
+KOENIGSEGG CCGT   /   GT1 · 2007
+Montaje en estudio blanco
+
+REPRODUCCIÓN
+
+Abre entrega\Koenigsegg_CCGT.mp4. La secuencia dura 20 segundos y contiene
+480 fotogramas a 24 fps en 1920 × 1080. El plano arranca en blanco sin rótulos.
+El auto permanece suspendido mientras se arma. Las ruedas se alinean con los
+ejes, el chasis baja al suelo y las luces de cruce se encienden.
+
+La fotografía entrega\CCGT_4K.png corresponde al fotograma 480 y se renderizó
+directamente a 3840 × 2160.
+
+ESCENA EDITABLE
+
+Abre escena\CCGT.blend en Blender 5.3. La escena se guarda cerca del final
+para mostrar el auto completo. Pulsa Mayús + Flecha izquierda para volver al
+inicio y usa la barra espaciadora para reproducir. Usa la vista renderizada
+para evaluar pintura, transparencias y sombras. En la vista sólida, la aparición
+de las piezas se ve de golpe porque el fundido pertenece a los materiales.
+
+La línea de tiempo incluye marcadores. Las colecciones 01 a 08 agrupan las
+piezas por función. Los 74 controles de montaje se reconocen por el número
+y el nombre de cada conjunto. Cada control guarda las claves de posición y
+rotación. Los objetos hijos comparten las claves de aparición del conjunto.
+El control general está en la colección 00. La cámara y las luces están en 90.
+La lista escena\secuencia.csv contiene cada entrada y su fotograma de encaje.
+
+El secuenciador contiene la pista estéreo de efectos. El WAV independiente
+está en escena\CCGT_Foley.wav. Los sonidos se sintetizaron para esta animación.
+No son grabaciones del vehículo. La escena incorpora las texturas y el sonido.
+
+ALCANCE DE LA RECONSTRUCCIÓN
+
+Se tomó como referencia el CCGT de 2007 con carrocería blanca, alerón de
+carbono y ruedas de cinco radios. La malla de partida determina la forma de
+la carrocería, la rotulación y buena parte del habitáculo. Se añadieron, entre
+otros elementos, subchasis, bloque V8, culatas, admisión, colectores, caja,
+amortiguadores, detalles de las ruedas y fijaciones. La orientación del coche
+compensa la diferencia de altura entre los dos ejes del modelo original.
+
+Las piezas se agrupan en subconjuntos para que se entienda el montaje en
+un solo plano. El V8, el cambio, los tubos y otros elementos interiores son
+aproximaciones visuales basadas en las especificaciones públicas. Las holguras,
+uniones y trayectorias no están certificadas por Koenigsegg. La animación no
+representa instrucciones de taller ni reproduce la secuencia real de fábrica.
+
+CRÉDITOS Y LICENCIA
+
+Modelo de base «2007 Koenigsegg CCGT (GT1)» de Ddiaz Design.
+El autor declara que parte de Forza Horizon 4 y acredita a astijusrwarzone.
+https://sketchfab.com/3d-models/2007-koenigsegg-ccgt-gt1-a930b9ad6d9b474595c93f1b8c4a3ed6
+https://sketchfab.com/astijusrwarzone
+Copia del FBX y texturas obtenida de
+https://downloadfree3d.com/3d-models/vehicles/car/2007-koenigsegg-ccgt-gt1/
+
+La malla se reescaló y reorganizó para la animación. Se reconstruyeron los
+materiales, se separaron paneles y se añadieron geometría, iluminación,
+movimiento de cámara, montaje, sonido y renders.
+
+El modelo figura como CC BY-NC-SA 4.0. Se distribuye esta adaptación bajo la
+misma licencia. Al compartir, conserva la atribución, indica los cambios,
+incluye la licencia y mantén el uso no comercial y la misma licencia.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+La licencia del modelo no garantiza derechos sobre materiales de terceros,
+marcas ni logotipos. Las fotografías de referencia no forman parte del video.
+
+REFERENCIAS TÉCNICAS Y VISUALES
+
+Koenigsegg · CCGT
+https://www.koenigsegg.com/model/ccgt
+Bonhams · GT1 Competition Coupé, lote 255P
+https://carsd.bonhams.com/auction/27997/lot/255P/2007-koenigsegg-ccgt-gt1-competition-coupe-chassis-no-yt9m1gov8-007012/
+Ultimatecarpage · Especificaciones del CCGT de 2007
+https://www.ultimatecarpage.com/spec/3132/Koenigsegg-CCGT.html
+Top Gear · Galería fotográfica
+https://www.topgear.com/car-news/motorsport/only-koenigsegg-racecar-ever-built-going-auction
+Koenigsegg Bingo Sports · Perfil del CCGT
+https://www.koenigseggbingosports.jp/hubfs/common/images/image-galleries/ccgt/koenigsegg-ccgt-05-1024x768.jpg
+
+RENDER Y RECONSTRUCCIÓN
+
+Los archivos fuente del auto se conservan en fuentes. En trabajo se guardan
+los fotogramas, las pruebas y los registros de verificación. Las imágenes de
+referencia locales son solo para consulta privada. No redistribuyas esa carpeta.
+
+Para exportar de nuevo, abre PowerShell en la carpeta ccgt. Blender 5.3 y
+FFmpeg deben estar instalados. Los siguientes comandos regeneran los archivos
+de salida correspondientes. Guarda una copia si has hecho cambios manuales.
+
+$b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $b -b .\escena\CCGT.blend -P .\scripts\render.py
+& $b -b .\escena\CCGT.blend -P .\scripts\render.py -- foto
+.\scripts\exportar.ps1
+
+Para obtener una copia sin sonido usa .\scripts\exportar.ps1 -SinEfectos.
+Para recalcular solo un intervalo puedes añadir -- 180 240 a render.py.
+El video se codifica desde los PNG y el WAV externo, no desde la previsualización
+del secuenciador. Si cambias el sonido, exporta también su nueva mezcla al WAV.
+
+Para reconstruir desde el FBX, importar.py prepara la escena base y montaje.py
+carga estudio.py, mecanica.py y animacion.py. Esta operación reemplaza la escena
+editable. sonido.py necesita Python con NumPy. Empaquetar el sonido es el último
+paso. El archivo .blend entregado funciona sin ejecutar estos scripts.
+
+& $b -b --factory-startup -P .\scripts\importar.py
+& $b -b --factory-startup -P .\scripts\montaje.py
+python .\scripts\sonido.py
+& $b -b .\escena\CCGT.blend -P .\scripts\empaquetar.py

@@ -1,0 +1,75 @@
+﻿Entrada,Encaje,Colección,Pieza o conjunto,Objetos
+11,50,01,Cubeta de carbono,26
+25,62,01,Fondo plano,1
+38,73,01,Cuna posterior,18
+44,79,01,Cuna delantera,16
+48,83,04,Piso del habitáculo,7
+54,92,02,Bloque de ocho cilindros,11
+64,102,02,Caja secuencial y diferencial,30
+73,107,02,Bancada derecha,29
+78,113,02,Radiador delantero,34
+82,116,02,Bancada izquierda,29
+86,122,02,Colector y escape D,11
+94,127,04,Pedalera,12
+95,131,02,Colector y escape I,11
+101,137,02,Plénum y alimentación,36
+109,143,04,Equipamiento interior,11
+112,149,03,Suspensión TD,30
+115,150,03,Tirantes y anclajes,1
+118,155,03,Suspensión DD,17
+119,154,04,Túnel y consola,15
+124,161,03,Suspensión TI,30
+130,167,03,Suspensión DI,17
+135,167,03,Disco TD,25
+137,162,04,Selector de marchas,4
+139,182,04,Baquet del piloto,7
+141,173,03,Disco DD,25
+147,179,03,Disco TI,25
+148,179,03,Pinza TD,3
+148,186,04,Tablero y distribución de aire,6
+153,185,03,Disco DI,25
+154,185,03,Pinza DD,3
+159,192,04,Arnés de competición,6
+160,191,03,Pinza TI,3
+166,197,03,Pinza DI,3
+168,196,04,Instrumentación,7
+170,198,04,Columna de dirección,4
+173,217,04,Jaula y arco de seguridad,5
+181,207,04,Volante de competición,4
+187,221,07,Difusor trasero,1
+190,231,01,Bastidor de los pasos de rueda,1
+198,237,05,Bisagras y guarniciones,9
+208,253,05,Célula exterior y techo,12
+220,256,05,Fascia posterior,8
+226,262,07,Estribo derecho,3
+229,272,05,Cubierta del motor,13
+231,269,01,Revestimiento delantero,1
+231,273,05,Parachoques delantero,7
+235,271,07,Estribo izquierdo,3
+242,286,05,Puerta derecha,15
+249,283,07,Splitter de carbono,1
+253,281,06,Piloto trasero D,5
+255,300,06,Parabrisas,4
+258,286,06,Piloto trasero I,5
+262,310,05,Puerta izquierda,15
+269,303,06,Ventanilla derecha,1
+275,321,05,Capó delantero y aletas,7
+290,326,06,Cristal del piloto,1
+293,325,05,Espejo derecho,6
+295,333,07,Soportes del alerón,2
+302,331,06,Limpiaparabrisas,1
+303,335,06,Faro derecho,9
+310,342,06,Faro izquierdo,9
+313,345,05,Espejo izquierdo,6
+313,362,07,Perfil del alerón y derivas,4
+321,349,06,Cubierta óptica D,1
+321,366,08,Rueda trasera derecha,13
+327,355,06,Cubierta óptica I,1
+331,376,08,Rueda delantera derecha,13
+333,361,05,Escudo de la marca,2
+346,391,08,Rueda trasera izquierda,13
+350,378,08,Tuerca trasera derecha,5
+360,388,08,Tuerca delantera derecha,5
+360,405,08,Rueda delantera izquierda,13
+375,403,08,Tuerca trasera izquierda,5
+389,417,08,Tuerca delantera izquierda,5
