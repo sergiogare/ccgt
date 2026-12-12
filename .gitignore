@@ -1,6 +1,7 @@
 /*/trabajo/
 /*/entrega/*.zip
 /*/fuentes/*.zip
+/casos/privados/
 *.blend[0-9]*
 __pycache__/
 .DS_Store

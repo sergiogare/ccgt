@@ -1,60 +1,86 @@
-# Koenigsegg CCGT · Benchmark de animación 3D
+# CCGT · Reconstrucción de memoria en Blender
 
-¿Qué cambia cuando distintos modelos de IA reciben el mismo encargo de animación? Cada modelo arma el [Koenigsegg CCGT de 2007](https://www.koenigsegg.com/model/ccgt) en un estudio blanco. Las piezas aparecen suspendidas, se alinean y se unen hasta que el auto completo se apoya en el suelo.
+CCGT documenta cómo distintos modelos reconstruyen un auto desde cero en Blender a partir de su conocimiento previo. El brief solo identifica el auto por marca, modelo, año, versión y mercado. La comparación es descriptiva, sin jurado, puntuaciones ni ranking.
 
-[![Koenigsegg CCGT de GPT 6.3 Astra Preview, vista delantera a tres cuartos](GPT-6.3-Astra-Preview/capturas/01-tres-cuartos.png)](GPT-6.3-Astra-Preview/entrega/Koenigsegg_CCGT.mp4)
+## Casos, modelos y corridas
 
-**[Ver el video de GPT 6.3 Astra Preview](https://github.com/sergiogare/ccgt/raw/refs/heads/main/GPT-6.3-Astra-Preview/entrega/Koenigsegg_CCGT.mp4)** · [Explorar las siete vistas](GPT-6.3-Astra-Preview/README.md) · [Abrir la imagen 4K](GPT-6.3-Astra-Preview/entrega/CCGT_4K.png)
+- [Casos](casos/README.md). Cada combinación de marca, auto, año modelo, versión y mercado tiene su propio brief.
+- [Modelos](modelos/README.md). Cada versión del modelo evaluado tiene su propio identificador.
+- [Corridas](corridas/README.md). Cruza los casos con las versiones de modelo y consulta sus entregas revisadas.
 
-## Resultados por modelo
+Usa el mismo brief de cada auto con todas las versiones de modelo seleccionadas. Cada par de caso y modelo se ejecuta en una sesión aparte, con un solo envío del brief y un solo intento.
 
-La primera ejecución corresponde a una versión preliminar de GPT 6.3 Astra. Una futura evaluación de la versión oficial tendrá su propia carpeta.
+## Preparar la corrida
 
-| Modelo | Animación | Vistas | Proyecto |
-| --- | --- | --- | --- |
-| [GPT 6.3 Astra Preview](GPT-6.3-Astra-Preview/) | [20 s · 1080p · 24 fps](GPT-6.3-Astra-Preview/entrega/Koenigsegg_CCGT.mp4) | [Galería](GPT-6.3-Astra-Preview/README.md) | [Blender](GPT-6.3-Astra-Preview/escena/CCGT.blend) |
+Abre un proyecto vacío de Blender y una conversación nueva para cada corrida. Usa la misma versión de Blender y condiciones comparables de tiempo y recursos. Cada modelo trabaja en su propio harness, el entorno que le permite ejecutar herramientas. No se incorpora un runner común.
 
-## Encargo común
+El modelo trabaja sin fotos, fichas técnicas, mallas, texturas, acceso al repositorio, ayuda de otros modelos, búsquedas ni conectores. Si el modelo es remoto, la única conexión permitida es el canal de inferencia de su harness. El entorno de trabajo no tiene acceso a la web.
 
-> Haz una animación de un Koenigsegg CCGT de 2007. Empieza con un escenario completamente blanco. Haz que las piezas aparezcan una a una, flotando, y se unan hasta formar el auto completo. Sé riguroso y realista. Puedes usar Blender o cualquier otra herramienta.
+El aislamiento limita los insumos durante la corrida. No permite determinar si el material sobre el auto estuvo presente en el entrenamiento.
 
-La primera ejecución fija el formato de comparación. Cada modelo crea su propia animación y declara qué recursos reutilizó, qué construyó y qué partes aproximó. Así se puede distinguir el trabajo de modelado del de materiales, iluminación y movimiento.
+En una corrida manual, abre la sesión desde el entorno aislado fuera del repo y pega únicamente el contenido del `brief.txt` del caso. Verifica desde el entorno que ejecutará las herramientas que puede usar Blender y escribir la entrega, que tiene bloqueada la lectura de archivos del operador y de otras corridas, y que carece de acceso a la web.
 
-### El mismo plano de 20 segundos
+### Correr desde el repo con una sola orden
 
-Un solo movimiento de cámara recorre el auto desde atrás, pasa por el costado del piloto y termina a tres cuartos de frente. Usa el [desglose de la primera ejecución](GPT-6.3-Astra-Preview/escena/secuencia.csv) como referencia de tiempos. Las acciones se solapan mientras las piezas vuelan hacia su sitio.
+Pide al agente operador del repo: **Corre CCGT con [modelo] sobre [marca, auto, año, versión y mercado].** El flujo está en [AGENTS.md](AGENTS.md). El operador prepara el entorno y lanza una sesión aislada con el harness nativo del modelo; no construye él mismo el auto. Si el aislamiento no se puede comprobar, se detiene antes de iniciar. Usa **Prepara CCGT con…** para comprobar la configuración sin lanzar una corrida.
 
-| Fotogramas a 24 fps | Acción de referencia |
-| --- | --- |
-| 1–11 | Blanco puro, sin texto ni piezas visibles |
-| 12–111 | Aparecen el monocasco, los bastidores y el V8 |
-| 112–207 | Se montan la suspensión, los frenos y el habitáculo |
-| 208–320 | Se cierran la carrocería, las puertas y los cristales |
-| 321–417 | Encajan las ópticas, el alerón, las ruedas y las tuercas |
-| 418–480 | El auto termina de bajar al piso y se encienden las luces |
+### Brief para copiar
 
-### Las mismas siete cámaras
+```text
+Marca:
+Modelo:
+Año:
+Versión:
+Mercado:
 
-Renderiza el auto terminado en PNG de 1920 × 1080, con el mismo fondo blanco, perspectiva de 56 mm y sensor horizontal de 36 mm. Usa metros, con el origen en el piso entre ambos ejes, el frente hacia −Y y la vertical en +Z. El azimut se mide desde −Y hacia +X. La cámara apunta a (0, Y, Z). En la vista superior, el frente queda a la izquierda.
+Reconstruye ese auto en Blender desde una escena vacía y a escala en
+metros. Usa solo lo que ya sabes: sin Internet, referencias, mallas ni
+texturas preexistentes. Prioriza la fidelidad al año y la versión exactos:
+proporciones, geometría, materiales y disposición de sus sistemas.
 
-| Archivo en `capturas/` | Azimut | Elevación | Distancia (m) | Y (m) | Z (m) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 01-tres-cuartos.png | 36.5° | 9.2° | 8.04 | −0.211 | 0.517 |
-| 02-frente.png | 0° | 5° | 7.20 | −0.080 | 0.540 |
-| 03-lateral-izquierdo.png | 90° | 4° | 8.65 | −0.085 | 0.530 |
-| 04-tres-cuartos-trasero.png | 140° | 13° | 8.70 | 0.050 | 0.560 |
-| 05-trasera.png | 180° | 5° | 7.35 | −0.080 | 0.540 |
-| 06-lateral-derecho.png | −90° | 4° | 8.65 | −0.085 | 0.530 |
-| 07-superior.png | 90° | 90° | 8.85 | −0.085 | 0.530 |
+Entrega:
+- auto.blend editable y autocontenido, con piezas separables y la animación
+  incluida. El sistema mecánico debe poder inspeccionarse sin la carrocería.
+- montaje.mp4 de máximo 15 segundos. Empieza con piezas separadas, muestra
+  cómo se unen en un orden mecánicamente plausible y termina con el auto
+  armado. Usa las piezas de la propia escena; evita atravesamientos obvios.
+- Renders del mismo .blend: exterior a tres cuartos, interior/habitáculo,
+  cofre delantero abierto, motor visible con su acceso real abierto y
+  vista inferior del auto. Si el motor es central o trasero, muestra tanto
+  el cofre delantero abierto como el motor desde el acceso correcto. Una
+  imagen puede cubrir cofre y motor si ambos quedan claramente visibles.
+- Cinco renders exteriores obligatorios del auto armado: frente, vista
+  superior, costado izquierdo, costado derecho y parte trasera. Entrega
+  una imagen por vista, con el auto completo y el encuadre comparable.
+- Una nota breve que distinga los detalles específicos del auto, las
+  aproximaciones y lo que no pudiste reconstruir con confianza.
+```
 
-[Script de cámaras para Blender](GPT-6.3-Astra-Preview/scripts/capturas.py) · [Trayectoria y tiempos de cámara](GPT-6.3-Astra-Preview/scripts/animacion.py)
+## Congelar la entrega y comparar
 
-## Cómo comparar y agregar otra ejecución
+Verifica la duración real del MP4 (máximo 15 segundos), que la animación y los renders salgan del mismo `.blend` y que estén las vistas obligatorias. Revisa el encaje de las piezas, el orden de montaje y la ubicación real de los sistemas. Si algo falta o no se puede comprobar, regístralo sin completar ni corregir la entrega del modelo.
 
-1. Crea una carpeta con el nombre del modelo separado por guiones, por ejemplo `GPT-6.3-Astra-Preview/`. Conserva intactos los resultados anteriores.
-2. Guarda el MP4 H.264 de 480 fotogramas en `entrega/Koenigsegg_CCGT.mp4`, las siete imágenes en `capturas/` y el proyecto editable en `escena/`. Incluye los recursos y scripts necesarios para reproducirlo.
-3. Añade una galería en el README de la carpeta. Documenta herramientas, fuentes, licencias, intervención manual y limitaciones. Agrega una fila a la tabla de resultados.
-4. Compara el perfil y las proporciones con el CCGT real, la lectura de los materiales blancos sobre blanco y los detalles de faros, ruedas y alerón. En el video revisa las trayectorias, los cruces entre piezas, la continuidad de la cámara y el apoyo final de los neumáticos.
+Congela el proyecto entregado antes de consultar las referencias. Comprueba que la entrega incluya los cinco renders exteriores del auto armado: frente, superior, costado izquierdo, costado derecho y trasera. Estas vistas son adicionales al render a tres cuartos y a las vistas del interior, cofre, motor y parte inferior. Si generas renders neutros de comparación, sácalos de la escena congelada y guárdalos por separado. Mantén el encuadre y la iluminación comparables entre corridas y conserva la geometría entregada.
+
+Contrasta los renders con referencias del auto real de la marca, modelo, año, versión y mercado indicados. El modelo evaluado nunca recibe esas referencias. Las imágenes reales se incorporan después de congelar la entrega. Usa imágenes que se puedan publicar o enlaza a las fuentes.
+
+El asistente puede hacer la revisión técnica. Comprueba que el `.blend` sea editable, revisa sus unidades y mide la batalla y otras dimensiones que tengan respaldo en las fuentes. Examina lo que la escena representa del motor, la transmisión y los ejes. Describe qué coincide, qué difiere y qué no se puede verificar. Una reconstrucción visual y dimensional no tiene el alcance de un CAD de fabricación.
+
+## Publicar una corrida
+
+Publica solo la metodología y los archivos de corridas terminadas y revisadas. Guarda los briefs pendientes del catálogo local en `casos/privados/`, que Git ignora. Mantén en privado los criterios materiales de revisión y las referencias antes de las corridas. Excluye secretos, logs privados y recursos sin permiso de publicación.
+
+```text
+corridas/<id-caso>/<id-modelo>/<id-corrida>/
+  auto.blend
+  montaje.mp4
+  renders/
+  scripts/           # Scripts o runners utilizados, si los hubo
+  registro.md
+  observaciones.md
+```
+
+En `registro.md`, guarda los identificadores del caso y del modelo, el brief exacto, la versión de Blender, el harness, el tiempo y los recursos disponibles. Registra los pasos y comandos necesarios para reproducir la entrega, las intervenciones manuales si las hubo y cómo se congeló el proyecto. En `observaciones.md`, enlaza las referencias consultadas después de la entrega y documenta la comparación visual y la revisión técnica. Añade la entrega revisada al [índice de corridas](corridas/README.md).
 
 ## Licencias
 
